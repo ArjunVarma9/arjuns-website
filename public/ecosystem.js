@@ -23,7 +23,7 @@
   const pref = window.matchMedia('(prefers-reduced-motion: reduce)');
   let paused = pref.matches, visible = true, dragging = false, selected = 0, hovered = -1;
   let yaw = .12, pitch = -.12, frame = 0, last = 0, clock = 0;
-  let w = 0, h = 0, ratio = 1, cx = 0, cy = 0, radius = 1, hits = [];
+  let w = 0, h = 0, ratio = 1, cx = 0, cy = 0, radius = 1, hits = [], wide = false, viewBottom = 0;
   let gesture = null;
   const tau = Math.PI * 2;
   const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
@@ -71,8 +71,34 @@
     if(!w||!h)return;
     ctx.clearRect(0,0,w,h);
     const base=project(center);
-    const viewBottom=h-51;
-    for(const s of stars)dot(4+s.x*(w-8),5+s.y*(viewBottom-5),s.r,'#a0cbb92d');
+    for(const s of stars)dot(4+s.x*(w-8),5+s.y*(viewBottom-5),s.r,'#a0cbb948');
+    // A full-width peripheral constellation, with a muted field behind the headline.
+    if(wide){
+      const field=Array.from({length:52},(_,i)=>{
+        const x=(((i*137.508+41)%360)/360)*w, y=(((i*91.317+17)%360)/360)*viewBottom;
+        return {x:x+Math.cos(clock*.21+i)*9,y:y+Math.sin(clock*.18+i*.93)*9,phase:i*.19};
+      });
+      for(let i=0;i<field.length;i++){
+        const a=field[i];
+        for(let n=i+1;n<field.length;n++){
+          const b=field[n],dist=Math.hypot(a.x-b.x,a.y-b.y);
+          if(dist<Math.min(170,w*.14)){
+            const opacity=Math.round(38*(1-dist/Math.min(170,w*.14))).toString(16).padStart(2,'0');
+            path([a,b],'#a2dec5'+opacity,.85);
+            if((i+n)%8===0)signal(a,b,(clock*.12+a.phase)%1,'#a2dec5',1.3);
+          }
+        }
+        dot(a.x,a.y,i%7===0?2.2:1.2,i%7===0?'#d5dcb88c':'#a2dec56a');
+      }
+      // Long arcs visually connect the background field to the main model.
+      for(let k=0;k<3;k++){
+        const ring=Array.from({length:84},(_,n)=>{
+          const a=n*tau/83;
+          return {x:cx+Math.cos(a)*(radius*(1.5+k*.42)),y:cy+Math.sin(a)*(radius*(.44+k*.16))};
+        });
+        ctx.setLineDash([2,9]);path(ring,'#96ccb32c',.8);ctx.setLineDash([]);
+      }
+    }
     // Three subtle orbital planes give the constellation a stable spatial reference.
     for(let plane=0;plane<3;plane++) {
       const ring=Array.from({length:73},(_,k)=>{
@@ -121,21 +147,21 @@
       dot(p.x,p.y,r+2,color+'45');dot(p.x,p.y,r,color);dot(p.x-r*.22,p.y-r*.22,r*.29,'#f4fff0ac');
     }
     // Labels are laid out around projected nodes; suppress a lower-priority label rather than overlap it.
-    ctx.font='600 '+(w<350?10:11.5)+'px system-ui,sans-serif';ctx.textBaseline='middle';ctx.textAlign='center';
+    ctx.font='600 '+(wide?13:w<350?10:11.5)+'px system-ui,sans-serif';ctx.textBaseline='middle';ctx.textAlign='center';
     const occupied=[{x:base.x-hubR-7,y:base.y-hubR-7,w:(hubR+7)*2,h:(hubR+7)*2}];
     ps.forEach(p=>occupied.push({x:p.x-10,y:p.y-10,w:20,h:20}));
     const order=ps.map((p,i)=>({p,i})).sort((a,b)=>((b.i===selected?100:b.i===hovered?90:b.p.z)-(a.i===selected?100:a.i===hovered?90:a.p.z)));
     hits=ps.map((p,i)=>({i,x:p.x,y:p.y,r:clamp(15*p.s,14,21)}));
     const intersects=(a,b)=>a.x<b.x+b.w+3&&a.x+a.w+3>b.x&&a.y<b.y+b.h+3&&a.y+a.h+3>b.y;
     for(const {p,i} of order){
-      const label=areas[i].short,lw=ctx.measureText(label).width+14,lh=22;
+      const label=areas[i].short,lw=ctx.measureText(label).width+(wide?18:14),lh=wide?27:22;
       const dx=p.x-cx,dy=p.y-cy;
       const placements=Math.abs(dx)>Math.abs(dy)?
         (dx>=0?[[13,-lh/2],[-lw-13,-lh/2],[-lw/2,14],[-lw/2,-lh-14]]:[[-lw-13,-lh/2],[13,-lh/2],[-lw/2,14],[-lw/2,-lh-14]]):
         (dy>=0?[[-lw/2,14],[-lw/2,-lh-14],[13,-lh/2],[-lw-13,-lh/2]]:[[-lw/2,-lh-14],[-lw/2,14],[13,-lh/2],[-lw-13,-lh/2]]);
       let box=null;
       for(const [ox,oy] of placements){
-        const candidate={x:clamp(p.x+ox,3,w-lw-3),y:clamp(p.y+oy,4,viewBottom-lh-3),w:lw,h:lh};
+        const candidate={x:clamp(p.x+ox,wide?w*.43:3,w-lw-8),y:clamp(p.y+oy,wide?54:4,viewBottom-lh-3),w:lw,h:lh};
         if(!occupied.some(b=>intersects(candidate,b))){box=candidate;break;}
       }
       if(!box)continue;
@@ -153,7 +179,11 @@
     ratio=Math.min(window.devicePixelRatio||1,2);
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
     ctx.setTransform(ratio,0,0,ratio,0,0);
-    cx=w/2;cy=(h-51)/2;radius=Math.max(36,Math.min(w*.31,(h-56)*.34));
+    wide=w>850;
+    viewBottom=h-(wide?181:51);
+    cx=wide?w*.71:w/2;
+    cy=wide?viewBottom*.52:(h-51)/2;
+    radius=wide?Math.max(36,Math.min(w*.215,(viewBottom-48)*.39)):Math.max(36,Math.min(w*.31,(h-56)*.34));
     draw();
   }
   function animate(t){

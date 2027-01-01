@@ -99,3 +99,76 @@ html{scroll-padding-top:110px}
 .ecosystem-detail>div{min-width:0}.ecosystem-detail h3{font-size:.92rem;letter-spacing:-.01em;color:#f4f4e8;margin:0 0 5px}.ecosystem-detail p{font-size:.75rem;line-height:1.45;color:#c2d9d2;margin:0}
 .ecosystem-detail>a{white-space:nowrap;color:#f5c08e;font-size:.72rem;font-weight:750}
 @media(max-width:600px){.network-panel.has-ecosystem{padding:15px 11px 11px}.ecosystem-view{min-height:245px}.ecosystem-chips button{font-size:.65rem;padding:6px 8px}.ecosystem-detail{padding:10px;min-height:100px}.ecosystem-help{font-size:.61rem}}
+
+/* Version 4 — a full-bleed, screen-scale, interactive cover. */
+.hero-immersive{position:relative;isolation:isolate;overflow:hidden;width:100%;max-width:none;margin:0;background:radial-gradient(ellipse at 72% 37%,#285359 0%,#15343b 40%,#0b222a 76%);color:#f6f4eb;min-height:calc(100vh - 82px);min-height:max(710px,calc(100svh - 82px));padding:0;display:grid;grid-template-columns:1fr;align-items:center;gap:0}
+.hero-immersive .hero-copy{position:relative;z-index:2;width:min(1160px,calc(100% - 80px));margin:0 auto;padding:88px 0 180px;pointer-events:none}
+.hero-immersive .hero-copy>*{max-width:min(570px,47%);text-shadow:0 3px 24px #0b222a99}
+.hero-immersive .hero-copy .eyebrow{color:#b0decb;font-size:.76rem;letter-spacing:.16em;margin-bottom:24px}
+.hero-immersive .hero-copy .dot{background:#edb483}
+.hero-immersive h1{font-size:clamp(3rem,5.3vw,5.3rem);line-height:1.06;letter-spacing:-.05em;margin-bottom:26px}
+.hero-immersive h1 em{color:#bce3ce}
+.hero-immersive .lede{color:#cfdfdc;max-width:min(505px,44%);font-size:1.08rem;line-height:1.7;margin-bottom:29px}
+.hero-immersive .actions{pointer-events:auto;max-width:min(555px,46%);width:fit-content;text-shadow:none}
+.hero-immersive .button{border-radius:6px}
+.hero-immersive .primary{background:#dcebdc;border-color:#dcebdc;color:#173c40}
+.hero-immersive .secondary{border-color:#a1c9bc;color:#e5f1e9;background:#102b32b3}
+.hero-immersive .secondary:hover{background:#30565a}
+.hero-immersive .button:focus-visible{outline-color:#ffca93}
+.hero-immersive .network-panel{position:absolute;inset:0;max-width:none;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;isolation:auto}
+.hero-immersive .network-panel::before{display:none}
+.hero-immersive .network-panel.has-ecosystem{padding:0;background:none}
+.hero-immersive .network-top{position:absolute;top:24px;right:max(24px,calc((100% - 1160px)/2));z-index:3;gap:12px;min-height:32px;padding:0}
+.hero-immersive .network-heading{color:#d8e6dd;font-size:.75rem}
+.hero-immersive .motion-control{background:#0e2a32b8;color:#eaf4ed;border-color:#719087;padding:8px 11px;font-size:.69rem}
+.hero-immersive .ecosystem-enhanced{position:absolute;inset:0;z-index:0}
+.hero-immersive .ecosystem-view{position:absolute;inset:0;max-height:none;min-height:0;aspect-ratio:auto;margin:0;isolation:auto}
+.hero-immersive .ecosystem-view::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#091e27e8 0%,#0b222ac4 21%,#102b335c 39%,transparent 62%),linear-gradient(0deg,#0a222be6 0%,transparent 28%);pointer-events:none}
+.hero-immersive #ecosystem-canvas{width:100%;height:100%}
+.hero-immersive .ecosystem-help{top:auto;bottom:157px;left:auto;right:max(24px,calc((100% - 1160px)/2));padding:0;gap:17px;z-index:2;font-size:.74rem;color:#c7e1d5}
+.hero-immersive .ecosystem-controls{bottom:146px;left:max(40px,calc((100% - 1160px)/2));z-index:2;transform:none;gap:8px}
+.hero-immersive .ecosystem-controls button{background:#14373bd9;border-color:#799e94;width:38px;height:35px;border-radius:50%}
+.hero-immersive .ecosystem-dock{position:absolute;bottom:0;left:0;right:0;z-index:3;width:min(1160px,calc(100% - 80px));margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center;padding:21px 0 24px;border-top:1px solid #9ec2b23b;min-height:120px}
+.hero-immersive .ecosystem-chips{justify-content:flex-start;gap:7px;padding:0}
+.hero-immersive .ecosystem-chips button{background:#132f36bb;border-color:#577f79;padding:8px 12px;font-size:.75rem;color:#d3e7dd}
+.hero-immersive .ecosystem-chips button[aria-pressed="true"]{background:#d4e9d6;color:#16373b}
+.hero-immersive .ecosystem-detail{border:0;border-left:1px solid #9ec2b250;border-radius:0;background:none;min-height:74px;padding:0 0 0 26px}
+.hero-immersive .ecosystem-detail h3{font-size:1rem;color:#f4f4e8}
+.hero-immersive .ecosystem-detail p{font-size:.83rem;color:#c7dbd5;line-height:1.55}
+.hero-immersive .ecosystem-detail>a{font-size:.8rem}
+.hero-immersive .network-panel:not(.has-ecosystem){display:flex;flex-direction:column;justify-content:center;align-items:flex-end;padding:30px max(34px,calc((100% - 1160px)/2)) 140px 0}
+.hero-immersive .network-panel:not(.has-ecosystem) .network-stage{max-width:min(45vw,490px)}
+.hero-immersive .network-panel:not(.has-ecosystem) .network-fallback-caption{width:min(45vw,490px)}
+.hero-immersive .network-panel:not(.has-ecosystem) .network-top{display:none}
+@media(min-width:851px) and (max-width:1100px){.hero-immersive .hero-copy>*{max-width:47%}.hero-immersive h1{font-size:clamp(2.9rem,5.4vw,4.25rem)}.hero-immersive .lede{font-size:1rem}.hero-immersive .ecosystem-help{font-size:.66rem}.hero-immersive .ecosystem-dock{gap:24px}}
+@media(max-width:850px){
+ .hero-immersive{display:flex;flex-direction:column;min-height:0;align-items:stretch;gap:0}
+ .hero-immersive .hero-copy{width:calc(100% - 48px);padding:64px 0 14px}
+ .hero-immersive .hero-copy>*{max-width:650px}
+ .hero-immersive h1{font-size:clamp(3rem,8.5vw,5rem)}
+ .hero-immersive .lede{max-width:580px;font-size:1.04rem}
+ .hero-immersive .actions{max-width:100%}
+ .hero-immersive .network-panel,.hero-immersive .network-panel.has-ecosystem{position:relative;inset:auto;padding:0 0 0;height:auto;width:100%;max-width:none}
+ .hero-immersive .network-top{position:relative;top:auto;right:auto;justify-content:space-between;width:calc(100% - 48px);margin:20px auto 0}
+ .hero-immersive .ecosystem-enhanced{position:relative;inset:auto}
+ .hero-immersive .ecosystem-view{position:relative;inset:auto;height:clamp(320px,76vw,530px);margin:0}
+ .hero-immersive #ecosystem-canvas{touch-action:pan-y}
+ .hero-immersive .ecosystem-view::after{background:linear-gradient(0deg,#0b222a80,transparent 16%)}
+ .hero-immersive .ecosystem-help{bottom:48px;right:24px;left:24px;justify-content:space-between;font-size:.69rem;gap:5px}
+ .hero-immersive .ecosystem-controls{bottom:4px;left:50%;transform:translateX(-50%)}
+ .hero-immersive .ecosystem-dock{position:relative;inset:auto;width:calc(100% - 48px);display:flex;flex-direction:column;align-items:stretch;gap:15px;padding:17px 0 26px;min-height:0;margin-top:12px}
+ .hero-immersive .ecosystem-chips{justify-content:center}
+ .hero-immersive .ecosystem-detail{border:0;border-top:1px solid #9ec2b23b;padding:14px 0 0;min-height:77px}
+ .hero-immersive .network-panel:not(.has-ecosystem){align-items:center;padding:0 20px 26px}
+ .hero-immersive .network-panel:not(.has-ecosystem) .network-stage,.hero-immersive .network-panel:not(.has-ecosystem) .network-fallback-caption{max-width:480px;width:100%}
+}
+@media(max-width:600px){
+ .hero-immersive .hero-copy{width:calc(100% - 36px);padding:42px 0 10px}
+ .hero-immersive .hero-copy .eyebrow{font-size:.66rem;margin-bottom:17px}
+ .hero-immersive h1{font-size:clamp(2.65rem,10vw,3.8rem);margin-bottom:18px}
+ .hero-immersive .lede{font-size:1rem;line-height:1.65;margin-bottom:23px}
+ .hero-immersive .network-top,.hero-immersive .ecosystem-dock{width:calc(100% - 36px)}
+ .hero-immersive .ecosystem-help{left:18px;right:18px}
+ .hero-immersive .ecosystem-chips button{font-size:.69rem;padding:8px 10px}
+ .hero-immersive .ecosystem-detail p{font-size:.78rem}
+}
