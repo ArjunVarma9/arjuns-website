@@ -1,0 +1,19 @@
+{
+  "name": "arjuns-website",
+  "compatibility_date": "2026-12-17",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./public"
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  "previews": {},
+  "routes": [
+    {
+      "pattern": "arjunvarma.me",
+      "custom_domain": true
+    }
+  ]
+}

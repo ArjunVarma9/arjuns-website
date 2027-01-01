@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f6f0">
+<title>Arjun Varma — Technology, AI & People</title>
+<meta name="description" content="Arjun Varma's personal space for enterprise AI, technology architecture, writing, and mentoring.">
+<meta name="robots" content="noindex,follow">
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell nav">
+    <a class="wordmark" href="/">arjun<span>varma.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a><a href="#writing">Writing</a><a href="#explore">Interests</a><a href="#connect">Connect</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero hero-immersive" aria-labelledby="hero-heading">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span> Technology · AI · Architecture</p>
+      <h1 id="hero-heading">Building technology.<br> <em>Connecting people.</em></h1>
+      <p class="lede">I'm Arjun Varma, a forward deployed engineer, architect, and lifelong learner. I explore how emerging technology can solve real problems and make a meaningful difference.</p>
+      <div class="actions"><a class="button primary" href="#writing">Explore my writing <span aria-hidden="true">↗</span></a><a class="button secondary" href="#about">More about me</a></div>
+    </div>
+    <div class="hero-art network-panel">
+      <div class="network-top"><span class="network-heading">My world, connected.</span><button class="motion-control" type="button" id="motion-control" hidden aria-pressed="false">Pause motion</button></div>
+      <div class="network-stage" aria-label="Explore the connections in my work">
+        <div class="network-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="spoke" style="--angle:-90deg;--delay:0s" aria-hidden="true"><i></i></div>
+        <div class="spoke" style="--angle:-30deg;--delay:-1.1s" aria-hidden="true"><i></i></div>
+        <div class="spoke" style="--angle:30deg;--delay:-2.3s" aria-hidden="true"><i></i></div>
+        <div class="spoke" style="--angle:90deg;--delay:-.6s" aria-hidden="true"><i></i></div>
+        <div class="spoke" style="--angle:150deg;--delay:-2.9s" aria-hidden="true"><i></i></div>
+        <div class="spoke" style="--angle:210deg;--delay:-1.7s" aria-hidden="true"><i></i></div>
+        <a class="network-hub" href="#about" aria-label="About Arjun Varma"><span>av<em>.</em></span><small>Arjun Varma</small></a>
+        <a class="network-node node-ai" style="--x:50%;--y:15%;--delay:0s" href="#interest-ai"><span class="node-symbol" aria-hidden="true">✳</span><span>Enterprise AI</span></a>
+        <a class="network-node" style="--x:80.3%;--y:32.5%;--delay:-1s" href="#interest-ai"><span class="node-symbol" aria-hidden="true">⌘</span><span>Architecture</span></a>
+        <a class="network-node" style="--x:80.3%;--y:67.5%;--delay:-2s" href="#writing"><span class="node-symbol" aria-hidden="true">↗</span><span>Writing</span></a>
+        <a class="network-node" style="--x:50%;--y:85%;--delay:-3s" href="#interest-ideas"><span class="node-symbol" aria-hidden="true">◇</span><span>Experiments</span></a>
+        <a class="network-node" style="--x:19.7%;--y:67.5%;--delay:-4s" href="#interest-mentoring"><span class="node-symbol" aria-hidden="true">◎</span><span>Mentoring</span></a>
+        <a class="network-node" style="--x:19.7%;--y:32.5%;--delay:-5s" href="#connect"><span class="node-symbol" aria-hidden="true">∞</span><span>Connections</span></a>
+      </div>
+      <p class="network-caption network-fallback-caption">Select a connection to explore <span aria-hidden="true">↗</span></p>
+      <div class="ecosystem-enhanced" id="ecosystem" hidden>
+        <div class="ecosystem-view">
+          <canvas id="ecosystem-canvas" aria-hidden="true"></canvas>
+          <div class="ecosystem-help" aria-hidden="true"><span>Drag to rotate · Select a node</span><span class="view-indicator">3D</span></div>
+          <div class="ecosystem-controls" aria-label="Rotate ecosystem">
+            <button type="button" data-turn="-1" aria-label="Rotate left" title="Rotate left">←</button>
+            <button type="button" id="ecosystem-reset" aria-label="Reset view" title="Reset view">↺</button>
+            <button type="button" data-turn="1" aria-label="Rotate right" title="Rotate right">→</button>
+          </div>
+        </div>
+        <div class="ecosystem-dock"><div class="ecosystem-chips" role="group" aria-label="Choose an ecosystem area">
+          <button type="button" data-area="0" aria-pressed="true">Agentic AI</button>
+          <button type="button" data-area="1" aria-pressed="false">Architecture</button>
+          <button type="button" data-area="2" aria-pressed="false">Data &amp; integrations</button>
+          <button type="button" data-area="3" aria-pressed="false">Experimentation</button>
+          <button type="button" data-area="4" aria-pressed="false">Mentoring</button>
+          <button type="button" data-area="5" aria-pressed="false">Writing</button>
+        </div>
+        <div class="ecosystem-detail">
+          <div aria-live="polite" aria-atomic="true"><h3 id="ecosystem-title">Agentic AI</h3><p id="ecosystem-description">Designing AI agents that connect reasoning, actions and real-world workflows.</p></div>
+          <a id="ecosystem-link" href="#interest-ai">Explore <span aria-hidden="true">↗</span></a>
+        </div></div>
+      </div>
+    </div>
+  </section>
+  <div class="ribbon"><div class="shell ribbon-content"><span>Enterprise AI</span><i></i><span>Architecture</span><i></i><span>Continuous learning</span><i></i><span>Human connections</span></div></div>
+  <section id="about" class="shell section split">
+    <div><p class="eyebrow">About me</p><h2>Technology with a human perspective.</h2></div>
+    <div class="body-copy"><p>My journey has taken me through enterprise architecture, software delivery, and forward deployed engineering. Today, I'm interested in the intersection of AI, real-world problem solving, and the people who make technology work.</p><p>This is a space to share what I learn, reflect on experiences, and connect with others who are curious about what comes next.</p></div>
+  </section>
+  <section id="writing" class="section writing">
+    <div class="shell">
+      <div class="section-heading"><div><p class="eyebrow">Writing</p><h2>Notes from Arjun's World.</h2></div><a class="inline-link" href="https://arjunsworld.substack.com/">Read on Substack <span aria-hidden="true">↗</span></a></div>
+      <div class="feature-list">
+        <article class="feature"><a class="feature-link" href="https://arjunsworld.substack.com/p/we-were-onboarding-ai-builders-then" aria-labelledby="article-onboarding"><div class="feature-art art-teal" aria-hidden="true"><span>↗</span><small>TECHNOLOGY &amp; LEARNING</small></div><div class="feature-copy"><p class="category">Agentic AI</p><h3 id="article-onboarding">We were onboarding AI builders… then we pivoted to a Claude Skill.</h3><p>Reflections on rethinking onboarding in an AI-first world.</p><span class="feature-cta" aria-hidden="true">Read article <span>↗</span></span></div></a></article>
+        <article class="feature"><a class="feature-link" href="https://arjunsworld.substack.com/p/building-sharing-connecting-and-a" aria-labelledby="article-dreamforce"><div class="feature-art art-clay" aria-hidden="true"><span>✳</span><small>EVENTS &amp; CONNECTIONS</small></div><div class="feature-copy"><p class="category">Everyday stories</p><h3 id="article-dreamforce">Building, Sharing, Connecting — and a Few Unexpected Miles Along the Way.</h3><p>Thoughts on learning, community, and the unexpected moments in a professional journey.</p><span class="feature-cta" aria-hidden="true">Read article <span>↗</span></span></div></a></article>
+        <article class="feature"><a class="feature-link" href="https://arjunsworld.substack.com/p/a-thanksgiving-thought-that-hijacked" aria-labelledby="article-thanksgiving"><div class="feature-art art-ink" aria-hidden="true"><span>∞</span><small>WORK &amp; LIFE</small></div><div class="feature-copy"><p class="category">Human connections</p><h3 id="article-thanksgiving">A Thanksgiving Thought That Hijacked My Imaginary Technology Meeting.</h3><p>Looking beyond technology to the responsibilities and connections that shape our lives.</p><span class="feature-cta" aria-hidden="true">Read article <span>↗</span></span></div></a></article>
+      </div>
+      <p class="publication-note">Find these stories and more in my Substack publication.</p>
+    </div>
+  </section>
+  <section id="explore" class="shell section">
+    <p class="eyebrow">What I'm exploring</p><h2>Always curious.</h2>
+    <div class="interest-grid">
+      <article id="interest-ai"><span class="interest-symbol" aria-hidden="true">✳</span><h3>AI &amp; enterprise architecture</h3><p>Applying agentic systems and thoughtful engineering to practical enterprise challenges.</p></article>
+      <article id="interest-mentoring"><span class="interest-symbol" aria-hidden="true">◎</span><h3>Learning &amp; mentoring</h3><p>Sharing knowledge, exploring career journeys, and helping people grow through meaningful conversations.</p></article>
+      <article id="interest-ideas"><span class="interest-symbol" aria-hidden="true">◇</span><h3>Experiments &amp; ideas</h3><p>Exploring the possibilities of new tools, building prototypes, and learning by doing.</p></article>
+    </div>
+  </section>
+  <section id="connect" class="connect"><div class="shell connect-inner"><div><p class="eyebrow">Stay connected</p><h2>Let's keep the conversation going.</h2><p>Follow my writing for reflections on technology, careers, and everyday life.</p></div><a class="button light" href="https://arjunsworld.substack.com/">Visit Arjun's World <span aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer class="shell footer"><a class="wordmark" href="/">arjun<span>varma.</span></a><span>© 2027 Arjun Varma</span><a href="#main">Back to top ↑</a></footer>
+<script src="/site.js" defer></script>
+<script src="/ecosystem.js" defer></script>
+</body>
+</html>
