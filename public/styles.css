@@ -75,3 +75,27 @@ html{scroll-padding-top:110px}
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:30px}.network-panel{width:100%;max-width:560px;margin-inline:auto}.network-stage{max-width:480px}}
 @media(max-width:600px){.network-panel{padding:15px 9px 12px;border-radius:12px}.network-node{border-radius:8px;width:27%}.feature-art{height:140px}.interest-grid article{padding:18px}.motion-control{font-size:.64rem}.nav nav a[aria-current="location"]::after{bottom:-3px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.feature:hover,.feature:focus-within,.interest-grid article:hover,.interest-grid article:target{transform:none}.network-node:hover,.network-node:focus-visible{translate:none}}
+
+/* Version 3: autonomous 3D ecosystem, progressive enhancement. */
+.ecosystem-enhanced[hidden],.motion-control[hidden]{display:none!important}
+.network-panel.has-ecosystem .network-stage,.network-panel.has-ecosystem .network-fallback-caption{display:none}
+.network-panel:not(.has-ecosystem) .spoke i,.network-panel:not(.has-ecosystem) .network-rings i,.network-panel:not(.has-ecosystem) .network-hub::before{animation:none}
+.network-panel.has-ecosystem{padding:20px 17px 17px;background:radial-gradient(ellipse at 48% 37%,#254d51 0,#16383d 46%,#112b30 100%)}
+.network-panel.has-ecosystem::before{opacity:.17}
+.ecosystem-view{position:relative;aspect-ratio:1.03;min-height:250px;max-height:475px;margin:3px 0 0;isolation:isolate}
+#ecosystem-canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none;user-select:none}
+#ecosystem-canvas.is-dragging{cursor:grabbing}
+.ecosystem-help{position:absolute;left:0;right:0;bottom:39px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.67rem;color:#c2ded5;pointer-events:none;padding:0 7px}
+.view-indicator{font-size:.66rem;letter-spacing:.1em;font-weight:750;color:#eeba8b}
+.ecosystem-controls{position:absolute;bottom:1px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.ecosystem-controls button{display:grid;place-items:center;width:35px;height:33px;border-radius:7px;border:1px solid #73988f;background:#1b3b40;color:#f1f5ed;font:700 1rem var(--sans);cursor:pointer;line-height:1}
+.ecosystem-controls button:hover{background:#376468;border-color:#b3d3c2}
+.ecosystem-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:12px 0 14px}
+.ecosystem-chips button{border:1px solid #577f79;background:#17393e;color:#d6e8df;border-radius:20px;padding:6px 10px;font:650 .69rem var(--sans);line-height:1.1;cursor:pointer;min-height:29px;transition:background .2s,color .2s,border-color .2s}
+.ecosystem-chips button[aria-pressed="true"]{background:#d5e4d4;color:#17393e;border-color:#d5e4d4}
+.ecosystem-chips button:hover:not([aria-pressed="true"]){background:#345f60}
+.ecosystem-controls button:focus-visible,.ecosystem-chips button:focus-visible{outline:2px solid #f9c898;outline-offset:3px}
+.ecosystem-detail{border:1px solid #547973;border-radius:9px;background:#142f34a0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;min-height:103px}
+.ecosystem-detail>div{min-width:0}.ecosystem-detail h3{font-size:.92rem;letter-spacing:-.01em;color:#f4f4e8;margin:0 0 5px}.ecosystem-detail p{font-size:.75rem;line-height:1.45;color:#c2d9d2;margin:0}
+.ecosystem-detail>a{white-space:nowrap;color:#f5c08e;font-size:.72rem;font-weight:750}
+@media(max-width:600px){.network-panel.has-ecosystem{padding:15px 11px 11px}.ecosystem-view{min-height:245px}.ecosystem-chips button{font-size:.65rem;padding:6px 8px}.ecosystem-detail{padding:10px;min-height:100px}.ecosystem-help{font-size:.61rem}}
