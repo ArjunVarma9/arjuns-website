@@ -14,7 +14,7 @@ Alternatively, use `npx wrangler dev` for the Workers runtime.
 
 ## Before production
 - Review all copy, article titles and links, profile photo and professional title with Arjun.
-- Confirm Cloudflare production custom domain binding remains `arjunvarma.me`. If using source-controlled routes, add the existing custom-domain binding to Wrangler before production deployment; do not deploy to production until configuration is verified.
+- The existing production custom-domain binding (`arjunvarma.me`) is recorded in `wrangler.jsonc`. Keep it in source control; do not modify or add DNS records or redirect rules as part of website releases.
 - Verify preview on desktop and mobile, keyboard navigation, and site links.
-- Remove the development noindex metadata only when the production release is approved.
+- The initial review release retains the noindex metadata so direct visitors can review the site before search-engine indexing is enabled. Remove it after content and SEO are approved.
 - Create a pull request from development to main; merge only after approval.

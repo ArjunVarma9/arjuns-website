@@ -9,5 +9,11 @@
   },
   "workers_dev": true,
   "preview_urls": true,
-  "previews": {}
+  "previews": {},
+  "routes": [
+    {
+      "pattern": "arjunvarma.me",
+      "custom_domain": true
+    }
+  ]
 }
